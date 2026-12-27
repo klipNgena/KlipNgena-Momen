@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saka Rasa | Warung Ayam Bakar di Bekasi (Demo)</title>
+<meta name="description" content="Demo website UMKM kuliner fiktif: susun pesanan ayam bakar, pilih varian dan tambahan, kirim ringkasan lewat WhatsApp.">
+<meta name="theme-color" content="#2b1a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#beranda"><span class="brand-mark">SR</span><span><strong>Saka Rasa</strong><small>Warung ayam bakar · Bekasi</small></span></a>
+  <span class="demo-badge">DEMO CONTOH</span>
+</header>
+
+<main>
+<section id="beranda" class="hero">
+  <div class="hero-copy">
+    <p class="status"><span class="dot" aria-hidden="true"></span><span id="statusBuka">Buka hari ini 10.00–21.00</span></p>
+    <h1>Ayam bakar arang, sambal dibuat dadakan.</h1>
+    <p class="lead">Pilih menu, atur level sambal dan tambahan, lalu kirim pesanan rapi lewat WhatsApp. Harga mulai <strong>Rp5.000</strong>.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#menu">Lihat menu &amp; pesan</a>
+      <button class="btn ghost" id="installBtn" hidden>Instal aplikasi</button>
+    </div>
+    <p class="note">Brand, menu, harga, dan nomor WhatsApp di halaman ini contoh fiktif untuk demo.</p>
+  </div>
+  <img class="hero-img" src="img/hero.svg" alt="Ilustrasi contoh sepiring ayam bakar arang dengan nasi dan sambal" width="640" height="480" fetchpriority="high">
+</section>
+
+<section id="galeri" class="section">
+  <div class="section-head"><h2>Dari dapur contoh</h2><p>Geser untuk lihat menu andalan.</p></div>
+  <div class="gallery" aria-label="Galeri menu contoh">
+    <figure><img src="img/ayam-bakar.svg" alt="Ilustrasi ayam bakar arang" loading="lazy" width="640" height="480"><figcaption>Ayam bakar arang</figcaption></figure>
+    <figure><img src="img/ayam-geprek.svg" alt="Ilustrasi ayam geprek sambal bawang" loading="lazy" width="640" height="480"><figcaption>Geprek sambal bawang</figcaption></figure>
+    <figure><img src="img/es-jeruk.svg" alt="Ilustrasi es jeruk peras" loading="lazy" width="640" height="480"><figcaption>Es jeruk peras</figcaption></figure>
+    <figure><img src="img/paket-berdua.svg" alt="Ilustrasi paket berdua" loading="lazy" width="640" height="480"><figcaption>Paket berdua</figcaption></figure>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <div class="section-head"><h2>Menu</h2><p>Ketuk kartu untuk pilih varian &amp; tambahan, atau tombol + untuk tambah cepat.</p></div>
+  <div class="segmented" role="tablist" aria-label="Kategori menu">
+    <button role="tab" aria-selected="true" data-cat="semua" class="active">Semua</button>
+    <button role="tab" aria-selected="false" data-cat="makanan">Makanan</button>
+    <button role="tab" aria-selected="false" data-cat="minuman">Minuman</button>
+    <button role="tab" aria-selected="false" data-cat="paket">Paket</button>
+  </div>
+  <div id="menuList" class="menu-list"></div>
+</section>
+
+<section class="section info">
+  <h2>Cara pesan</h2>
+  <ol>
+    <li>Pilih menu dan tambahan, total terhitung langsung.</li>
+    <li>Buka tab Pesanan, cek ringkasannya.</li>
+    <li>Tekan kirim WhatsApp, pesan sudah terisi otomatis.</li>
+  </ol>
+  <p class="note">Versi asli memakai foto, menu, harga, jam, dan nomor WhatsApp usaha sendiri.</p>
+</section>
+</main>
+
+<footer>
+  <strong>Saka Rasa</strong>
+  <p>Demo konsep website UMKM kuliner oleh KlipNgena. Bukan website resmi usaha mana pun.</p>
+</footer>
+
+<button id="waFloat" class="wa-float" aria-label="Kirim pesanan lewat WhatsApp contoh">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span id="waFloatText">WhatsApp</span>
+</button>
+
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <a href="#beranda" class="active"><span>⌂</span>Beranda</a>
+  <a href="#menu"><span>☰</span>Menu</a>
+  <a href="#galeri"><span>▦</span>Galeri</a>
+  <button id="openCart"><span>🛒</span>Pesanan<em id="cartBadge" hidden>0</em></button>
+</nav>
+
+<div id="sheetBackdrop" class="backdrop" hidden></div>
+
+<section id="detailSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailName" hidden>
+  <div class="sheet-handle"></div>
+  <button class="sheet-close" data-close aria-label="Tutup detail">×</button>
+  <img id="detailImg" alt="" width="640" height="480">
+  <h2 id="detailName"></h2>
+  <p id="detailDesc" class="muted"></p>
+  <h3 id="variantTitle">Pilih varian</h3>
+  <div id="variantList" class="choice-list"></div>
+  <h3>Tambahan</h3>
+  <div id="extraList" class="choice-list"></div>
+  <label class="field">Catatan untuk dapur
+    <input id="detailNote" type="text" placeholder="Contoh: sambal dipisah" maxlength="80">
+  </label>
+  <div class="sheet-actions">
+    <div class="stepper" aria-label="Jumlah">
+      <button id="qtyMinus" aria-label="Kurangi jumlah">−</button><strong id="qtyVal">1</strong><button id="qtyPlus" aria-label="Tambah jumlah">+</button>
+    </div>
+    <button id="addDetail" class="btn primary grow">Tambah · <span id="detailTotal">Rp0</span></button>
+  </div>
+</section>
+
+<section id="cartSheet" class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="sheet-handle"></div>
+  <button class="sheet-close" data-close aria-label="Tutup pesanan">×</button>
+  <h2 id="cartTitle">Pesanan kamu</h2>
+  <div id="cartItems"></div>
+  <p id="cartEmpty" class="empty">Belum ada menu dipilih. Ketuk tombol + pada menu untuk mulai.</p>
+  <div class="cart-form">
+    <label class="field">Nama <input id="custName" type="text" placeholder="Nama pemesan" maxlength="40"></label>
+    <label class="field">Ambil / antar <select id="custMode"><option>Ambil sendiri</option><option>Diantar</option></select></label>
+    <label class="field">Alamat bila diantar <input id="custAddr" type="text" placeholder="Jalan, patokan" maxlength="100"></label>
+  </div>
+  <div class="totals">
+    <div><span>Subtotal</span><strong id="subTotal">Rp0</strong></div>
+    <div><span>Ongkir</span><strong>Dihitung admin</strong></div>
+    <div class="grand"><span>Total menu</span><strong id="grandTotal">Rp0</strong></div>
+  </div>
+  <button id="sendWa" class="btn wa grow">Kirim pesanan via WhatsApp (contoh)</button>
+  <p class="note center">Membuka WhatsApp nomor contoh 0812-3456-7890 dengan ringkasan pesanan.</p>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
